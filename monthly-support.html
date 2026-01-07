@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Monthly Support Package | Boss Booth SA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <h2 class="logo">Boss Booth SA</h2>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li class="dropdown">
+                <a href="services.html">Services</a>
+                <ul class="dropdown-content">
+                    <li><a href="day-to-day-bookkeeping.html">Day-to-Day Bookkeeping</a></li>
+                    <li><a href="monthly-bookkeeping.html">Monthly Bookkeeping</a></li>
+                    <li><a href="capturing-services.html">Capturing Services</a></li>
+                    <li><a href="bank-reconciliations.html">Bank Reconciliations</a></li>
+                    <li><a href="debtors-creditors.html">Debtors & Creditors</a></li>
+                    <li><a href="payroll-support.html">Payroll Support</a></li>
+                    <li><a href="sars-administration.html">SARS Administration</a></li>
+                    <li><a href="tax-assistance.html">Tax Assistance</a></li>
+                    <li><a href="cipc-services.html">CIPC Services</a></li>
+                    <li><a href="financial-cleanups.html">Financial Clean-Ups</a></li>
+                    <li><a href="catchup-bookkeeping.html">Catch-Up Bookkeeping</a></li>
+                    <li><a href="compliance-support.html">Compliance Support</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="packages.html">Packages ▼</a>
+                <ul class="dropdown-content">
+                    <li><a href="starter-micro.html">Starter / Micro</a></li>
+                    <li><a href="small-business.html">Small Business</a></li>
+                    <li><a href="growing-business.html">Growing Business</a></li>
+                    <li><a href="monthly-support.html">Monthly Support</a></li>
+                    <li><a href="capturing-only.html">Capturing-Only</a></li>
+                    <li><a href="compliance-only.html">Compliance-Only</a></li>
+                    <li><a href="catchup-cleanup.html">Catch-Up & Clean-Up</a></li>
+                    <li><a href="custom-package.html">Custom Package</a></li>
+                </ul>
+            </li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<header class="hero">
+    <h1>Monthly Support Package</h1>
+    <p>For businesses that do some bookkeeping themselves but need ongoing support and guidance.</p>
+</header>
+
+<section class="packages-grid" style="max-width: 800px;">
+    <article class="package-card">
+        <h3>Monthly Support</h3>
+        <p><strong>From R800/month</strong></p>
+        <ul>
+            <li>Ongoing bookkeeping maintenance</li>
+            <li>Monthly check-in call</li>
+            <li>Question and answer support</li>
+            <li>Compliance reminders</li>
+        </ul>
+        <p><strong>Best for:</strong> Businesses that do some bookkeeping themselves but need ongoing support and guidance.</p>
+    </article>
+</section>
+
+<!-- COST ESTIMATOR -->
+<section class="calculator">
+    <h2>Cost Estimator</h2>
+    <p style="text-align:center; color:#ddd; margin-bottom:20px;">Get a rough idea of your monthly costs based on your needs.</p>
+    
+    <label for="transactions">Approximate monthly transactions:</label>
+    <select id="transactions">
+        <option value="50">Under 50 transactions</option>
+        <option value="100">50-100 transactions</option>
+        <option value="200">100-200 transactions</option>
+        <option value="300">200-300 transactions</option>
+        <option value="500">300-500 transactions</option>
+        <option value="500+">500+ transactions</option>
+    </select>
+    
+    <label for="services">Services needed:</label>
+    <select id="services">
+        <option value="basic">Basic Bookkeeping Only</option>
+        <option value="standard">Bookkeeping + Monthly Reports</option>
+        <option value="full">Full Service (Bookkeeping + Payroll + Tax)</option>
+    </select>
+    
+    <label for="businessType">Business type:</label>
+    <select id="businessType">
+        <option value="sole">Sole Trader / Freelancer</option>
+        <option value="small">Small Business (1-5 staff)</option>
+        <option value="growing">Growing Business (6-20 staff)</option>
+    </select>
+    
+    <button onclick="calculateEstimate()">Calculate Estimate</button>
+    
+    <div id="estimateResult"></div>
+</section>
+
+<script>
+function calculateEstimate() {
+    const transactions = document.getElementById('transactions').value;
+    const services = document.getElementById('services').value;
+    const businessType = document.getElementById('businessType').value;
+    
+    let basePrice = 800;
+    
+    // Transaction multiplier
+    if (transactions === '100') basePrice += 300;
+    else if (transactions === '200') basePrice += 600;
+    else if (transactions === '300') basePrice += 900;
+    else if (transactions === '500') basePrice += 1400;
+    else if (transactions === '500+') basePrice += 2000;
+    
+    // Services multiplier
+    if (services === 'standard') basePrice += 400;
+    else if (services === 'full') basePrice += 1000;
+    
+    // Business type multiplier
+    if (businessType === 'small') basePrice += 300;
+    else if (businessType === 'growing') basePrice += 800;
+    
+    document.getElementById('estimateResult').innerHTML = `Estimated monthly cost: <span style="color:#f5c542;">R${basePrice} - R${Math.round(basePrice * 1.2)}</span><br><small style="color:#aaa;">*This is an estimate only. Contact us for a formal quote.</small>`;
+}
+</script>
+
+<section class="calculator">
+    <h2>Ready to get started?</h2>
+    <p style="text-align:center; color:#ddd; margin-bottom:20px;">Contact us to discuss your needs and get a custom quote.</p>
+    <a href="contact.html" class="calculator button" style="display:block; text-align:center; padding:12px 20px; background:#f5c542; color:#111; font-weight:600; border-radius:6px; text-decoration:none;">Contact Us</a>
+</section>
+
+<footer>
+    <p>© 2025 Boss Booth SA</p>
+</footer>
+
+</body>
+</html>

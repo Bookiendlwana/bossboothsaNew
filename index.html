@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home | Boss Booth SA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="nav-container">
+        <h2 class="logo">Boss Booth SA</h2>
+        <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul id="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li class="dropdown">
+                <a href="services.html">Services</a>
+                <ul class="dropdown-content">
+                    <li><a href="day-to-day-bookkeeping.html">Day-to-Day Bookkeeping</a></li>
+                    <li><a href="monthly-bookkeeping.html">Monthly Bookkeeping</a></li>
+                    <li><a href="capturing-services.html">Capturing Services</a></li>
+                    <li><a href="bank-reconciliations.html">Bank Reconciliations</a></li>
+                    <li><a href="debtors-creditors.html">Debtors & Creditors</a></li>
+                    <li><a href="payroll-support.html">Payroll Support</a></li>
+                    <li><a href="sars-administration.html">SARS Administration</a></li>
+                    <li><a href="tax-assistance.html">Tax Assistance</a></li>
+                    <li><a href="cipc-services.html">CIPC Services</a></li>
+                    <li><a href="financial-cleanups.html">Financial Clean-Ups</a></li>
+                    <li><a href="catchup-bookkeeping.html">Catch-Up Bookkeeping</a></li>
+                    <li><a href="compliance-support.html">Compliance Support</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="packages.html">Packages ▼</a>
+                <ul class="dropdown-content">
+                    <li><a href="starter-micro.html">Starter / Micro</a></li>
+                    <li><a href="small-business.html">Small Business</a></li>
+                    <li><a href="growing-business.html">Growing Business</a></li>
+                    <li><a href="monthly-support.html">Monthly Support</a></li>
+                    <li><a href="capturing-only.html">Capturing-Only</a></li>
+                    <li><a href="compliance-only.html">Compliance-Only</a></li>
+                    <li><a href="catchup-cleanup.html">Catch-Up & Clean-Up</a></li>
+                    <li><a href="custom-package.html">Custom Package</a></li>
+                </ul>
+            </li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero-simple">
+    <h1>Boss Booth SA</h1>
+    <p class="hero-tagline">Because running a business is hard enough — your books shouldn't be.</p>
+</section>
+
+<!-- MAIN CONTENT -->
+<section class="main-content">
+    <div class="content-block">
+        <p class="lead">Let's be honest. Most business owners didn't start their business because they love paperwork, spreadsheets, or chasing receipts. You started because you had a vision — and somewhere along the way, the numbers started fighting back.</p>
+        <p>That's where Boss Booth SA steps in.</p>
+        <p>We help small businesses make sense of their finances without the headaches, the confusion, or the scary accounting language. No judgement. No overwhelm. Just clear, reliable bookkeeping that keeps your business on track and your stress levels low.</p>
+    </div>
+
+    <div class="content-block highlight-block">
+        <h2>We Speak "Human", Not Accounting</h2>
+        <p>If phrases like "trial balance", "recons", "VAT" or "SARS compliance" make your eyes glaze over — relax. You're exactly who we work with.</p>
+        <p>We break everything down into plain English, explain what actually matters, and handle the admin so you don't have to Google things at 2am wondering if you're doing it wrong.</p>
+        <div class="features-list">
+            <div class="feature-item">
+                <span class="feature-icon">✓</span>
+                <span>Your financial clean-up crew</span>
+            </div>
+            <div class="feature-item">
+                <span class="feature-icon">✓</span>
+                <span>Your "please just handle it" people</span>
+            </div>
+            <div class="feature-item">
+                <span class="feature-icon">✓</span>
+                <span>Your calm in the chaos</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-block">
+        <h2>Who We Help</h2>
+        <p>We proudly work with:</p>
+        <div class="clients-grid">
+            <div class="client-card">
+                <h3>Small Businesses & SMEs</h3>
+            </div>
+            <div class="client-card">
+                <h3>Sole Proprietors</h3>
+            </div>
+            <div class="client-card">
+                <h3>Freelancers</h3>
+            </div>
+            <div class="client-card">
+                <h3>Startups</h3>
+            </div>
+            <div class="client-card">
+                <h3>Informal Businesses</h3>
+            </div>
+            <div class="client-card">
+                <h3>Service Providers</h3>
+            </div>
+            <div class="client-card">
+                <h3>Consultants</h3>
+            </div>
+            <div class="client-card">
+                <h3>Contractors</h3>
+            </div>
+            <div class="client-card">
+                <h3>Online Businesses</h3>
+            </div>
+            <div class="client-card">
+                <h3>Side Hustles</h3>
+            </div>
+            <div class="client-card">
+                <h3>Other Businesses</h3>
+            </div>
+        </div>
+        <p class="cta-text">If you've ever said "I'll sort my books later…" — we should talk 😊</p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2025 Boss Booth SA</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    var menu = document.getElementById('nav-menu');
+    menu.classList.toggle('active');
+}
+
+// Close menu when clicking a link
+document.querySelectorAll('#nav-menu a').forEach(function(link) {
+    link.addEventListener('click', function() {
+        document.getElementById('nav-menu').classList.remove('active');
+    });
+});
+
+// Close menu when clicking outside
+document.addEventListener('click', function(event) {
+    var nav = document.querySelector('nav');
+    var menu = document.getElementById('nav-menu');
+    var btn = document.querySelector('.mobile-menu-btn');
+    if (!nav.contains(event.target)) {
+        menu.classList.remove('active');
+    }
+});
+</script>
+
+</body>
+</html>

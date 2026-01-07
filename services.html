@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Services | Boss Booth SA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <h2 class="logo">Boss Booth SA</h2>
+        <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul id="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li class="dropdown">
+                <a href="services.html">Services</a>
+                <ul class="dropdown-content">
+                    <li><a href="day-to-day-bookkeeping.html">Day-to-Day Bookkeeping</a></li>
+                    <li><a href="monthly-bookkeeping.html">Monthly Bookkeeping</a></li>
+                    <li><a href="capturing-services.html">Capturing Services</a></li>
+                    <li><a href="bank-reconciliations.html">Bank Reconciliations</a></li>
+                    <li><a href="debtors-creditors.html">Debtors & Creditors</a></li>
+                    <li><a href="payroll-support.html">Payroll Support</a></li>
+                    <li><a href="sars-administration.html">SARS Administration</a></li>
+                    <li><a href="tax-assistance.html">Tax Assistance</a></li>
+                    <li><a href="cipc-services.html">CIPC Services</a></li>
+                    <li><a href="financial-cleanups.html">Financial Clean-Ups</a></li>
+                    <li><a href="catchup-bookkeeping.html">Catch-Up Bookkeeping</a></li>
+                    <li><a href="compliance-support.html">Compliance Support</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="packages.html">Packages ▼</a>
+                <ul class="dropdown-content">
+                    <li><a href="starter-micro.html">Starter / Micro</a></li>
+                    <li><a href="small-business.html">Small Business</a></li>
+                    <li><a href="growing-business.html">Growing Business</a></li>
+                    <li><a href="monthly-support.html">Monthly Support</a></li>
+                    <li><a href="capturing-only.html">Capturing-Only</a></li>
+                    <li><a href="compliance-only.html">Compliance-Only</a></li>
+                    <li><a href="catchup-cleanup.html">Catch-Up & Clean-Up</a></li>
+                    <li><a href="custom-package.html">Custom Package</a></li>
+                </ul>
+            </li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<header class="hero-simple">
+    <h1>Our Services</h1>
+    <p class="hero-tagline">Clear, simple business support designed for small and growing businesses.</p>
+</header>
+
+<section class="packages-filter">
+    <label for="serviceFilter">Filter by Service:</label>
+    <select id="serviceFilter" onchange="filterServices()">
+        <option value="all">Show All Services</option>
+        <option value="bookkeeping">Day-to-Day Bookkeeping</option>
+        <option value="monthly">Monthly Bookkeeping</option>
+        <option value="capturing">Capturing Services</option>
+        <option value="reconciliations">Bank Reconciliations</option>
+        <option value="debtors">Debtors & Creditors</option>
+        <option value="payroll">Payroll Support</option>
+        <option value="sars">SARS Administration</option>
+        <option value="vat">Tax Assistance</option>
+        <option value="cipc">CIPC Services</option>
+        <option value="cleanups">Financial Clean-Ups</option>
+        <option value="catchup">Catch-Up Bookkeeping</option>
+        <option value="compliance">Compliance Support</option>
+    </select>
+</section>
+
+<script>
+function showService(serviceId) {
+    document.getElementById('serviceFilter').value = serviceId;
+    filterServices();
+    document.querySelector('.packages-filter').scrollIntoView({ behavior: 'smooth' });
+}
+
+function filterServices() {
+    const selectedService = document.getElementById('serviceFilter').value;
+    const services = document.querySelectorAll('.package-card');
+    
+    services.forEach(svc => {
+        if (selectedService === 'all' || svc.id === selectedService) {
+            svc.style.display = 'block';
+        } else {
+            svc.style.display = 'none';
+        }
+    });
+}
+
+function toggleMenu() {
+    var menu = document.getElementById('nav-menu');
+    menu.classList.toggle('active');
+}
+
+// Close menu when clicking a link
+document.querySelectorAll('#nav-menu a').forEach(function(link) {
+    link.addEventListener('click', function() {
+        document.getElementById('nav-menu').classList.remove('active');
+    });
+});
+
+// Close menu when clicking outside
+document.addEventListener('click', function(event) {
+    var nav = document.querySelector('nav');
+    if (!nav.contains(event.target)) {
+        document.getElementById('nav-menu').classList.remove('active');
+    }
+});
+</script>
+
+<section class="packages-grid">
+
+    <article id="bookkeeping" class="package-card">
+        <h3>Day-to-Day Bookkeeping</h3>
+        <p>We record and organise your daily business transactions. This means keeping track of every Rand that comes in and goes out.</p>
+        <p><strong>Why you need it:</strong> Without knowing what is happening daily, you cannot make informed decisions about your business.</p>
+    </article>
+
+    <article id="monthly" class="package-card">
+        <h3>Monthly Bookkeeping to Trial Balance</h3>
+        <p>We prepare your monthly records and organise them into a trial balance - a simple summary of all your accounts.</p>
+        <p><strong>Why you need it:</strong> This gives you a clear picture of your business performance each month.</p>
+    </article>
+
+    <article id="capturing" class="package-card">
+        <h3>Capturing Invoices, Receipts & Transactions</h3>
+        <p>We accurately record all your invoices, receipts, and bank transactions.</p>
+        <p><strong>Why you need it:</strong> Missing records can lead to overpaying tax or missing valid expenses.</p>
+    </article>
+
+    <article id="reconciliations" class="package-card">
+        <h3>Bank Reconciliations</h3>
+        <p>We compare your business records with your bank statements to ensure everything matches.</p>
+        <p><strong>Why you need it:</strong> This catches errors, missed transactions, and potential fraud early.</p>
+    </article>
+
+    <article id="debtors" class="package-card">
+        <h3>Debtors & Creditors Management</h3>
+        <p>We help you track who owes you money and who you need to pay.</p>
+        <p><strong>Why you need it:</strong> Cash flow is essential - knowing who pays and who to pay is key.</p>
+    </article>
+
+    <article id="payroll" class="package-card">
+        <h3>Payroll Support</h3>
+        <p>We help calculate salaries, prepare payslips, and manage UIF and PAYE deductions.</p>
+        <p><strong>Why you need it:</strong> Payroll mistakes can lead to employee disputes and SARS penalties.</p>
+    </article>
+
+    <article id="sars" class="package-card">
+        <h3>SARS Administration Support</h3>
+        <p>We assist with all SARS matters including registrations, returns, and queries.</p>
+        <p><strong>Why you need it:</strong> SARS can be confusing for non-financial business owners.</p>
+    </article>
+
+    <article id="vat" class="package-card">
+        <h3>VAT, PAYE & Income Tax Assistance</h3>
+        <p>We help you understand and meet your VAT, PAYE, and income tax obligations.</p>
+        <p><strong>Why you need it:</strong> Tax compliance is mandatory - mistakes can result in penalties.</p>
+    </article>
+
+    <article id="cipc" class="package-card">
+        <h3>CIPC Company Registrations & Changes</h3>
+        <p>We handle all CIPC registrations, annual returns, and changes to company details.</p>
+        <p><strong>Why you need it:</strong> Companies must maintain good standing with CIPC.</p>
+    </article>
+
+    <article id="cleanups" class="package-card">
+        <h3>Financial Clean-Ups</h3>
+        <p>We organise and clean up messy, disorganised, or neglected financial records.</p>
+        <p><strong>Why you need it:</strong> Messy records lead to stress, tax problems, and poor decisions.</p>
+    </article>
+
+    <article id="catchup" class="package-card">
+        <h3>Catch-Up Bookkeeping</h3>
+        <p>If your bookkeeping has fallen behind, we help you get caught up quickly.</p>
+        <p><strong>Why you need it:</strong> Falling behind creates stress and compliance issues.</p>
+    </article>
+
+    <article id="compliance" class="package-card">
+        <h3>Ongoing Compliance Support</h3>
+        <p>We provide ongoing support to ensure your business stays compliant.</p>
+        <p><strong>Why you need it:</strong> Compliance requirements change and missing updates can lead to penalties.</p>
+    </article>
+
+</section>
+
+<footer>
+    <p>© 2025 Boss Booth SA</p>
+</footer>
+
+</body>
+</html>

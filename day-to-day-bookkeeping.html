@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Day-to-Day Bookkeeping | Boss Booth SA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <h2 class="logo">Boss Booth SA</h2>
+        <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul id="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li class="dropdown">
+                <a href="services.html">Services</a>
+                <ul class="dropdown-content">
+                    <li><a href="day-to-day-bookkeeping.html">Day-to-Day Bookkeeping</a></li>
+                    <li><a href="monthly-bookkeeping.html">Monthly Bookkeeping</a></li>
+                    <li><a href="capturing-services.html">Capturing Services</a></li>
+                    <li><a href="bank-reconciliations.html">Bank Reconciliations</a></li>
+                    <li><a href="debtors-creditors.html">Debtors & Creditors</a></li>
+                    <li><a href="payroll-support.html">Payroll Support</a></li>
+                    <li><a href="sars-administration.html">SARS Administration</a></li>
+                    <li><a href="tax-assistance.html">Tax Assistance</a></li>
+                    <li><a href="cipc-services.html">CIPC Services</a></li>
+                    <li><a href="financial-cleanups.html">Financial Clean-Ups</a></li>
+                    <li><a href="catchup-bookkeeping.html">Catch-Up Bookkeeping</a></li>
+                    <li><a href="compliance-support.html">Compliance Support</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="packages.html">Packages ▼</a>
+                <ul class="dropdown-content">
+                    <li><a href="starter-micro.html">Starter / Micro</a></li>
+                    <li><a href="small-business.html">Small Business</a></li>
+                    <li><a href="growing-business.html">Growing Business</a></li>
+                    <li><a href="monthly-support.html">Monthly Support</a></li>
+                    <li><a href="capturing-only.html">Capturing-Only</a></li>
+                    <li><a href="compliance-only.html">Compliance-Only</a></li>
+                    <li><a href="catchup-cleanup.html">Catch-Up & Clean-Up</a></li>
+                    <li><a href="custom-package.html">Custom Package</a></li>
+                </ul>
+            </li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<header class="hero-simple">
+    <h1>Day-to-Day Bookkeeping</h1>
+    <p class="hero-tagline">We record and organise your daily business transactions.</p>
+</header>
+
+<section class="main-content">
+    <article class="package-card" style="max-width: 800px; margin: 0 auto;">
+        <h3>Day-to-Day Bookkeeping</h3>
+        <p>We record and organise your daily business transactions. This means keeping track of every Rand that comes in and goes out of your business.</p>
+        <p><strong>Why you need it:</strong> Without knowing what is happening daily, you cannot make informed decisions about your business.</p>
+        <p><strong>How it helps:</strong> You will always know where your business stands financially.</p>
+        <p><strong>What's included:</strong></p>
+        <ul>
+            <li>Recording all income and expenses</li>
+            <li>Organising receipts and invoices</li>
+            <li>Tracking cash flow daily</li>
+            <li>Simple monthly summaries</li>
+        </ul>
+    </article>
+</section>
+
+<section class="calculator">
+    <h2>Interested in this service?</h2>
+    <p style="text-align:center; color:#ddd; margin-bottom:20px;">Get a custom quote for your business needs.</p>
+    <a href="contact.html" style="display:block; text-align:center; padding:12px 20px; background:var(--accent-blue); color:#fff; font-weight:600; border-radius:6px; text-decoration:none;">Contact Us</a>
+</section>
+
+<footer>
+    <p>© 2025 Boss Booth SA</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    var menu = document.getElementById('nav-menu');
+    menu.classList.toggle('active');
+}
+
+// Close menu when clicking a link
+document.querySelectorAll('#nav-menu a').forEach(function(link) {
+    link.addEventListener('click', function() {
+        document.getElementById('nav-menu').classList.remove('active');
+    });
+});
+
+// Close menu when clicking outside
+document.addEventListener('click', function(event) {
+    var nav = document.querySelector('nav');
+    if (!nav.contains(event.target)) {
+        document.getElementById('nav-menu').classList.remove('active');
+    }
+});
+</script>
+
+</body>
+</html>

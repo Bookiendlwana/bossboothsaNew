@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About Us | Boss Booth SA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .about-content {
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 25px 20px;
+        }
+        .about-content h2 {
+            color: var(--text-white) !important;
+            text-align: center;
+            margin: 25px 0 15px;
+            font-size: 1.2rem;
+        }
+        .about-content p {
+            color: var(--text-grey);
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="nav-container">
+        <h2 class="logo">Boss Booth SA</h2>
+        <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul id="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li class="dropdown">
+                <a href="services.html">Services</a>
+                <ul class="dropdown-content">
+                    <li><a href="day-to-day-bookkeeping.html">Day-to-Day Bookkeeping</a></li>
+                    <li><a href="monthly-bookkeeping.html">Monthly Bookkeeping</a></li>
+                    <li><a href="capturing-services.html">Capturing Services</a></li>
+                    <li><a href="bank-reconciliations.html">Bank Reconciliations</a></li>
+                    <li><a href="debtors-creditors.html">Debtors & Creditors</a></li>
+                    <li><a href="payroll-support.html">Payroll Support</a></li>
+                    <li><a href="sars-administration.html">SARS Administration</a></li>
+                    <li><a href="tax-assistance.html">Tax Assistance</a></li>
+                    <li><a href="cipc-services.html">CIPC Services</a></li>
+                    <li><a href="financial-cleanups.html">Financial Clean-Ups</a></li>
+                    <li><a href="catchup-bookkeeping.html">Catch-Up Bookkeeping</a></li>
+                    <li><a href="compliance-support.html">Compliance Support</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="packages.html">Packages ▼</a>
+                <ul class="dropdown-content">
+                    <li><a href="starter-micro.html">Starter / Micro</a></li>
+                    <li><a href="small-business.html">Small Business</a></li>
+                    <li><a href="growing-business.html">Growing Business</a></li>
+                    <li><a href="monthly-support.html">Monthly Support</a></li>
+                    <li><a href="capturing-only.html">Capturing-Only</a></li>
+                    <li><a href="compliance-only.html">Compliance-Only</a></li>
+                    <li><a href="catchup-cleanup.html">Catch-Up & Clean-Up</a></li>
+                    <li><a href="custom-package.html">Custom Package</a></li>
+                </ul>
+            </li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero-simple">
+    <h1>About Us</h1>
+    <p class="hero-tagline">Boss Booth SA was founded to help small business owners succeed by simplifying their bookkeeping, compliance, and digital presence.</p>
+</header>
+
+<!-- ABOUT SECTION -->
+<section class="about-content">
+    <h2>Who We Are</h2>
+    <p>Founded in 2025, Boss Booth SA operates fully compliant within South African regulations, assisting businesses of all types to navigate financial, digital, and operational challenges. We specialize in providing solutions that make complex processes simple and accessible.</p>
+    
+    <h2>What We Do</h2>
+    <p>Our services are designed to relieve the pressure of running a business alone. We handle bookkeeping, payroll, accounts receivable and payable, tax compliance, and data capturing. Each service is tailored to your business needs.</p>
+
+    <h2>Our Approach</h2>
+    <p>We focus on practical solutions and clear guidance. Our clients appreciate that we simplify accounting jargon, provide actionable insights, and consistently deliver accurate, timely results.</p>
+
+    <h2>Why Choose Us</h2>
+    <p>We are fast learners, detail-oriented, and committed to quality. By letting us manage your financial operations, you can focus on what matters most: growing your business.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2025 Boss Booth SA</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    var menu = document.getElementById('nav-menu');
+    menu.classList.toggle('active');
+}
+
+// Close menu when clicking a link
+document.querySelectorAll('#nav-menu a').forEach(function(link) {
+    link.addEventListener('click', function() {
+        document.getElementById('nav-menu').classList.remove('active');
+    });
+});
+
+// Close menu when clicking outside
+document.addEventListener('click', function(event) {
+    var nav = document.querySelector('nav');
+    if (!nav.contains(event.target)) {
+        document.getElementById('nav-menu').classList.remove('active');
+    }
+});
+</script>
+
+</body>
+</html>

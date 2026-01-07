@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact | Boss Booth SA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .contact-section {
+            max-width: 900px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 20px;
+        }
+        .contact-info-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        .contact-info-card h3 {
+            color: var(--text-white);
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+        }
+        .contact-info-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .contact-info-card li {
+            margin-bottom: 10px;
+            color: var(--text-grey);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+        .contact-info-card li a {
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+        .contact-info-card li a:hover {
+            color: var(--light-blue);
+        }
+        .contact-info-card li::before {
+            content: "✓";
+            color: var(--accent-blue);
+            font-weight: bold;
+        }
+        .contact-info-card .description {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-grey);
+            line-height: 1.5;
+            font-size: 0.85rem;
+        }
+        .contact-form-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        .contact-form-card h3 {
+            color: var(--text-white);
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+        .contact-form-card .form-intro {
+            color: var(--text-grey);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        .form-group {
+            margin-bottom: 12px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text-grey);
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+        .form-group label .required {
+            color: var(--accent-blue);
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--primary-bg);
+            color: var(--text-white);
+            font-size: 0.9rem;
+            box-sizing: border-box;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 12px 20px;
+            background: var(--accent-blue);
+            color: var(--text-white);
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .submit-btn:hover {
+            background: var(--accent-hover);
+        }
+        .form-status {
+            margin-top: 12px;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+            display: none;
+            font-size: 0.85rem;
+        }
+        .form-status.success {
+            display: block;
+            background: rgba(76, 175, 80, 0.2);
+            color: #4caf50;
+            border: 1px solid #4caf50;
+        }
+        .form-status.error {
+            display: block;
+            background: rgba(244, 67, 54, 0.2);
+            color: #f44336;
+            border: 1px solid #f44336;
+        }
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="nav-container">
+        <h2 class="logo">Boss Booth SA</h2>
+        <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul id="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li class="dropdown">
+                <a href="services.html">Services</a>
+                <ul class="dropdown-content">
+                    <li><a href="day-to-day-bookkeeping.html">Day-to-Day Bookkeeping</a></li>
+                    <li><a href="monthly-bookkeeping.html">Monthly Bookkeeping</a></li>
+                    <li><a href="capturing-services.html">Capturing Services</a></li>
+                    <li><a href="bank-reconciliations.html">Bank Reconciliations</a></li>
+                    <li><a href="debtors-creditors.html">Debtors & Creditors</a></li>
+                    <li><a href="payroll-support.html">Payroll Support</a></li>
+                    <li><a href="sars-administration.html">SARS Administration</a></li>
+                    <li><a href="tax-assistance.html">Tax Assistance</a></li>
+                    <li><a href="cipc-services.html">CIPC Services</a></li>
+                    <li><a href="financial-cleanups.html">Financial Clean-Ups</a></li>
+                    <li><a href="catchup-bookkeeping.html">Catch-Up Bookkeeping</a></li>
+                    <li><a href="compliance-support.html">Compliance Support</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="packages.html">Packages ▼</a>
+                <ul class="dropdown-content">
+                    <li><a href="starter-micro.html">Starter / Micro</a></li>
+                    <li><a href="small-business.html">Small Business</a></li>
+                    <li><a href="growing-business.html">Growing Business</a></li>
+                    <li><a href="monthly-support.html">Monthly Support</a></li>
+                    <li><a href="capturing-only.html">Capturing-Only</a></li>
+                    <li><a href="compliance-only.html">Compliance-Only</a></li>
+                    <li><a href="catchup-cleanup.html">Catch-Up & Clean-Up</a></li>
+                    <li><a href="custom-package.html">Custom Package</a></li>
+                </ul>
+            </li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero-simple">
+    <h1>Contact Us</h1>
+    <p class="hero-tagline">Get in touch with Boss Booth SA. We are here to help your business grow and stay compliant.</p>
+</header>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section">
+    <div class="contact-grid">
+        
+        <!-- CONTACT INFO -->
+        <div class="contact-info-card">
+            <h3>Get In Touch</h3>
+            <ul>
+                <li><a href="tel:+27682541895">068 254 1895</a></li>
+                <li><a href="mailto:Bossboothsa@outlook.com">Bossboothsa@outlook.com</a></li>
+                <li>34 Saint Georges Mall Apartments, Cape Town</li>
+                <li><a href="https://www.facebook.com/BossBoothSA" target="_blank">facebook.com/BossBoothSA</a></li>
+            </ul>
+            <p class="description">Reach out to us directly, or fill in the form and we'll get back to you as soon as possible.</p>
+        </div>
+
+        <!-- CONTACT FORM -->
+        <div class="contact-form-card">
+            <h3>Send Us a Message</h3>
+            <p class="form-intro">Fill out the form below and we'll get back to you shortly.</p>
+            
+            <form action="https://formspree.io/f/mgovjgnb" method="POST" id="contactForm" onsubmit="handleSubmit(event)">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Full Name <span class="required">*</span></label>
+                        <input type="text" id="name" name="name" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required placeholder="john@example.com">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+27 82 123 4567">
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Service Interested In</label>
+                        <select id="service" name="service">
+                            <option value="">Select a service...</option>
+                            <option value="day-to-day-bookkeeping">Day-to-Day Bookkeeping</option>
+                            <option value="monthly-bookkeeping">Monthly Bookkeeping</option>
+                            <option value="capturing-services">Capturing Services</option>
+                            <option value="bank-reconciliations">Bank Reconciliations</option>
+                            <option value="debtors-creditors">Debtors & Creditors</option>
+                            <option value="payroll-support">Payroll Support</option>
+                            <option value="sars-administration">SARS Administration</option>
+                            <option value="tax-assistance">Tax Assistance</option>
+                            <option value="cipc-services">CIPC Services</option>
+                            <option value="financial-cleanups">Financial Clean-Ups</option>
+                            <option value="catchup-bookkeeping">Catch-Up Bookkeeping</option>
+                            <option value="compliance-support">Compliance Support</option>
+                            <option value="other">Other / General Inquiry</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Your Message <span class="required">*</span></label>
+                    <textarea id="message" name="message" rows="4" required placeholder="Tell us about your business..."></textarea>
+                </div>
+
+                <input type="hidden" name="_next" value="contact.html?success=true">
+                <input type="hidden" name="_subject" value="New Contact Form Submission - Boss Booth SA">
+                
+                <button type="submit" class="submit-btn">Send Message</button>
+                
+                <div id="formStatus" class="form-status"></div>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2025 Boss Booth SA</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    var menu = document.getElementById('nav-menu');
+    menu.classList.toggle('active');
+}
+
+// Close menu when clicking a link
+document.querySelectorAll('#nav-menu a').forEach(function(link) {
+    link.addEventListener('click', function() {
+        document.getElementById('nav-menu').classList.remove('active');
+    });
+});
+
+// Close menu when clicking outside
+document.addEventListener('click', function(event) {
+    var nav = document.querySelector('nav');
+    var menu = document.getElementById('nav-menu');
+    if (!nav.contains(event.target)) {
+        menu.classList.remove('active');
+    }
+});
+
+async function handleSubmit(event) {
+    event.preventDefault();
+    const form = document.getElementById('contactForm');
+    const statusDiv = document.getElementById('formStatus');
+    const submitBtn = form.querySelector('.submit-btn');
+    const originalBtnText = submitBtn.textContent;
+    
+    submitBtn.textContent = 'Sending...';
+    submitBtn.disabled = true;
+    
+    const formData = new FormData(form);
+    
+    try {
+        const response = await fetch(form.action, {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+        
+        if (response.ok) {
+            statusDiv.textContent = 'Thank you! Your message has been sent successfully. We will get back to you soon.';
+            statusDiv.className = 'form-status success';
+            form.reset();
+        } else {
+            const data = await response.json();
+            if (data.errors) {
+                statusDiv.textContent = data.errors.map(error => error.message).join(', ');
+            } else {
+                statusDiv.textContent = 'Sorry, there was an error sending your message. Please try again.';
+            }
+            statusDiv.className = 'form-status error';
+        }
+    } catch (error) {
+        statusDiv.textContent = 'Sorry, there was an error sending your message. Please try again.';
+        statusDiv.className = 'form-status error';
+    }
+    
+    submitBtn.textContent = originalBtnText;
+    submitBtn.disabled = false;
+}
+</script>
+
+</body>
+</html>
